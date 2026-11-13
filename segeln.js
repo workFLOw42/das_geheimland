@@ -277,6 +277,9 @@ function update(dt){
   }
   sprungH0 = null;
   zeigen(imBoot || !!flug || !!rakete);
+  // Live-Befund 13.11.2026 (Oase): nach dem Fallschirmsprung blieb der Hoehenbalken zu Fuss stehen - zeigen(false) kehrt sofort
+  // zurueck, weil die Anzeigen schon waehrend des Sprungs "aus" waren, und nimmt ihn so nicht weg. Ohne Fahrzeug also immer aus.
+  if(!imBoot && !flug && !rakete) malHoehe(null);
   document.body.classList.toggle('gyroAn', !!flug);              // Flugzeug, X-Wing: links oben das Gyroskop (ueber dem Hoehenbalken)
   if(rakete){ hud.radar.style.display = 'none'; if(kompassAn){ kompassAn = false; hud.kompass.style.display = 'none'; }
     if(rakete.fliegt) schubT = 0;                                 // beim Aufsteigen bleiben Fahrt und Hoehe sichtbar

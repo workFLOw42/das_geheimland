@@ -52,7 +52,7 @@ const STELLEN = [
     blick: { x: 0, y: 4.0, z: 68.3, yaw: 0, pitch: -Math.PI / 2 + 0.08, fov: 58 }, fuchs: null, ohneJoshi: true, ohneFuchs: true,
     ausblenden: () => (story.e2FotoAusblenden ? story.e2FotoAusblenden() : []),
     text: ['Klasse. Jetzt hast du den Tisch auf deinem Foto.'] },   // ohne "später" (Live-Wunsch 26.10.2026: gleich danach kommt "Merk dir die Spuren gut ... später")
-  // Brauner Lupenring am Eingang des Waldwegs (gleiche Freischaltung wie das Foto): dort liegt eine Bananenschale, unter der
+  // Oranger Lupenring am Eingang des Waldwegs (gleiche Freischaltung wie das Foto): dort liegt eine Bananenschale, unter der
   // Lupe krabbeln Ameisen darueber (Live-Wunsch 21.10.2026). Modell aus waldinsel.js (bau: selbst gebaut, animiere: Ameisen).
   { id: 'weg_lupe', art: 'lupe', name: 'Die Bananenschale', etappe: 2, ort: 'waldinsel', kreis: { x: 6.7, z: 56.9, r: 1.0 }, nachX: true,
     bedingung: () => !!(story.e2SpurFrei && story.e2SpurFrei()), modell: 'bananenschale',
@@ -69,7 +69,7 @@ const STELLEN = [
     modell: 'entchen', scheitHoehle: true, arbeitsplatz: { x: 641.6, z: -618.6 }, feuer: { x: 640, z: -620.5 }, regal: 'entchen',
     beimStart: () => story.e3KaputtWeg && story.e3KaputtWeg(),   // Live-Wunsch 29.10.2026: das kaputte schon beim Schnitzen weg
     text: ['Toll! Ein neues Holzentchen.'] },
-  // Lupe am Korb (Live-Wunsch 22.10.2026): hat der Gorilla Joshi den Korb hingeschoben, liegt davor ein brauner Ring – unter
+  // Lupe am Korb (Live-Wunsch 22.10.2026): hat der Gorilla Joshi den Korb hingeschoben, liegt davor ein oranger Ring – unter
   // der Lupe das rote Fell am Korbrand; ins Notizbuch kommt die Fell-Skizze (seite statt der Modellskizze). Kein nachX: der
   // Ring erscheint sofort (hoehle_innen.js fuchsZu), der Fuchs zeigt ihn.
   { id: 'fell_lupe', art: 'lupe', name: 'Gestreiftes Fell', etappe: 3, innen: true, ort: 'hoehle', kreis: { x: 637.3, z: -618.0, r: 0.95 }, nachX: true,   // = KORB_HIN + 1,4 m nach vorn
@@ -174,8 +174,8 @@ function scheitSetzen(){
 }
 // Was aus dem Rucksack kommt
 const WERKZEUG = { foto: 'kamera', skizze: 'stift', messer: 'messer', lupe: 'lupe' };
-// Farbe des Kreises je nach Gegenstand (Live-Wunsch 16.10.): Kamera blau, Stift rot, Taschenmesser gruen, Lupe braun
-const KREIS_FARBE = { foto: 'rgba(70,150,255,A)', skizze: 'rgba(235,60,60,A)', messer: 'rgba(60,190,90,A)', lupe: 'rgba(150,100,55,A)' };
+// Farbe des Kreises je nach Gegenstand (Live-Wunsch 16.10.): Kamera blau, Stift rot, Taschenmesser gruen, Lupe orange (bis 25.12.2026 braun - auf dem Boden schlecht zu sehen)
+const KREIS_FARBE = { foto: 'rgba(70,150,255,A)', skizze: 'rgba(235,60,60,A)', messer: 'rgba(60,190,90,A)', lupe: 'rgba(255,140,0,A)' };
 const zustand = story.notiz = { frei: false, gemacht: {}, seiten: [], aktiv: null };
 story.notizSeiten = () => zustand.seiten;
 story.notizSeiteDazu = (s) => { s.dreh = s.dreh || (zustand.seiten.length % 2 ? 0.03 : -0.025); zustand.seiten.push(s); };

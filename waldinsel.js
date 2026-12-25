@@ -6,7 +6,7 @@
 // liegt nahe am Strand eine Lichtung: Lagerfeuer, Festtisch mit Baenken und Resten, ein geschmueckter Weihnachtsbaum,
 // rundherum Nadelbaeume mit etwas Schmuck. Am Tisch sitzen die Tiere und sind traurig: das ganze Essen ist weg.
 // Jedes Tier erzaehlt bei Y (nach dem Suchblick X) etwas davon (Entwuerfe, SPRECHTEXTE.md).
-// Noch nicht hier (naechster Schritt): blauer Fotoring am Tisch (zwei Fussspuren), brauner Lupenring am Waldweg
+// Noch nicht hier (naechster Schritt): blauer Fotoring am Tisch (zwei Fussspuren), oranger Lupenring am Waldweg
 // (Bananenschale), Gang in den Wald -> Globus zum Gorilla.
 (function(){
 'use strict';
@@ -20,7 +20,7 @@ const LICHTUNG = { x: 0, z: 70, r: 15 };             // freie Flaeche am Strand 
 const TISCH = { x: 0, z: 68, B: 4.6, T: 1.3, H: 0.78, dreh: 0 };   // laengs x, Joshi kommt von +z
 const FEUER = { x: 5.2, z: 73.5 };                   // rechts vorn auf der Lichtung (in der Mitte stand es auf dem Weg vom Steg zum Tisch)
 const BAUM = { x: -7.5, z: 64, h: 6.2 };             // Weihnachtsbaum links hinter dem Tisch
-const WEG = { x: 7, z: 55 };                         // Eingang des Waldwegs (rechts hinten), dort der braune Lupenring
+const WEG = { x: 7, z: 55 };                         // Eingang des Waldwegs (rechts hinten), dort der orange Lupenring
 // Der Weg selbst: festgetretener Schnee von der Lichtung durch den Wald (dort spaeter: Gang zum Gorilla). Baeume halten
 // WEG_FREI Abstand zur Linie.
 // Live-Wunsch 21.10.2026: an der Lichtung sanft auslaufen und im Wald weiterlaufen, bis er dort verschwindet (nicht
@@ -651,12 +651,12 @@ function tiereErzaehlen(o, tiere){
 // Haben alle Tiere erzaehlt, sagt die Erzaehlerin, Joshi solle sich noch einmal umschauen. Erst das naechste X schaltet
 // die beiden Ringe frei (notizbuch.js STELLEN 'tisch_foto' und 'weg_lupe', bedingung = story.e2SpurFrei; der Weg liegt
 // 13 m vom Tisch, X sucht 20 m weit); der Fuchs zeigt sie. Blau: Foto vom Tisch mit den zwei Fussspuren (spurenDecal).
-// Braun: am Eingang des Waldwegs die Bananenschale mit den Ameisen, unter der Lupe.
+// Orange: am Eingang des Waldwegs die Bananenschale mit den Ameisen, unter der Lupe.
 const TEXT_SPUR = ['Hm... Wer das Essen genommen hat, hat vielleicht eine Spur hinterlassen.',
   'Schau dich am Tisch doch noch einmal ganz genau um.'];
 const TEXT_HINWEIS_SPUR = ['Schau dich am Tisch noch einmal ganz genau um. Drück dafür X.'];
 const TEXT_HINWEIS_RING = ['Stell dich in den blauen Kreis vor dem Tisch und drück Y. Dann machst du ein Foto.'];
-const TEXT_HINWEIS_LUPE = ['Am Weg in den Wald ist ein brauner Kreis. Stell dich hinein und drück Y. Dann schaust du ganz genau hin.'];
+const TEXT_HINWEIS_LUPE = ['Am Weg in den Wald ist ein oranger Kreis. Stell dich hinein und drück Y. Dann schaust du ganz genau hin.'];
 const alleTiereGehoert = () => wi.tiere.length === TIERE.length && story.interListe.filter(o => o.welt === 2 && o.rolle).length === 2
   && story.interListe.filter(o => o.welt === 2 && o.rolle).every(o => o.erledigt);
 story.e2SpurFrei = () => !!wi.spurGesagt;
@@ -720,7 +720,7 @@ story.e2StelleFertig = function(){
     story.spaeter(1.2, () => gespraech([['joshi', TEXT_SPUR_JOSHI], ['hase', TEXT_SPUR_HASE, 'hase'], ['eule', TEXT_SPUR_EULE, 'eule'],
       ['elch', TEXT_SPUR_ELCH, 'elch'], [undefined, TEXT_SPUR_MERKEN]], () => {
       wi.spurBesprochen = true;
-      // Lupe noch offen (Live-Wunsch 21.10.2026): der Fuchs laeuft noch einmal zum braunen Ring und zeigt ihn
+      // Lupe noch offen (Live-Wunsch 21.10.2026): der Fuchs laeuft noch einmal zum orangen Ring und zeigt ihn
       // Lupe noch offen (Live-Wunsch 21.10.2026): sobald die Erzaehlerin fertig ist, laeuft der Fuchs von selbst zum braunen
       // Ring und zeigt ihn (nur diesen – nicht erst andere offene Dinge)
       if(story.stelleZustand('weg_lupe') !== 'fertig'){ fuchsZumRing('weg_lupe'); story.sprich(TEXT_FUCHS_FUND); }
@@ -883,7 +883,7 @@ function baue(){
       // haengt; danach eng
       const auf = Math.max(0, 1 - Math.hypot(p.x - WEG.x, p.z - WEG.z) / 14);
       const ab = WEG_GASSE + auf * 1.6 + reihe * 2.4 + rnd() * 0.5, x = p.x - t.z * seite * ab, z = p.z + t.x * seite * ab;
-      if(Math.hypot(x - SCHALE.x, z - SCHALE.z) < 3) continue;   // der braune Ring bleibt offen
+      if(Math.hypot(x - SCHALE.x, z - SCHALE.z) < 3) continue;   // der orange Ring bleibt offen
       story.setze('tanne', 2, { x, z, h: 9 + rnd() * 5, dunkel: true, schmal: true, schnee: false, dreh: rnd() * 6.3, fest: true });
       baeume.push({ x, z, gasse: true });
       if(reihe === 0 && !ueberWeg && Math.hypot(p.x - WEG.x, p.z - WEG.z) > 4.5){ (wi.kettePaar = wi.kettePaar || {})[seite] = { x, z }; }

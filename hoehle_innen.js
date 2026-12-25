@@ -2,7 +2,7 @@
 // vor der Engine. Konzept Abschnitt 7, Etappe 3 "In der Hoehle":
 //   1. Der Gorilla sitzt zusammengesunken am Feuer. Vor dem Suchblick passiert NICHTS (Live-Wunsch 21.10.2026: "Joshi muss
 //      innen erst X druecken") – kein Y, keine Ringe.
-//   2. X -> nur der Gorilla leuchtet auf. Y beim Gorilla: "Lass mich bitte in Ruhe." – erst danach erscheint der braune
+//   2. X -> nur der Gorilla leuchtet auf. Y beim Gorilla: "Lass mich bitte in Ruhe." – erst danach erscheint der orange
 //      Lupenring beim kaputten Entchen (Live-Wunsch 22.10.2026), der Fuchs zeigt ihn.
 //   3. Lupe: ein zerbrochenes Holzentchen (Skizze ins Notizbuch).
 //   4. Y beim Gorilla: "Ist dein Entchen zerbrochen?" – ja, seitdem ist er so traurig, nicht mal die Bananen vom Tisch
@@ -12,7 +12,7 @@
 //   5. Schnitzring: Joshi schnitzt ein neues Entchen (Skizze unter dem kaputten; eine Kopie steht spaeter im Huettenregal).
 //      Danach ist das kaputte Entchen weg (auch nicht auf dem Foto).
 //   6. Y beim Gorilla: das Entchen schenken -> er trommelt vor Freude und schiebt Joshi den Bananenkorb hin; daran rotes
-//      Fell. Am Korb erscheint ein brauner Lupenring (der Fuchs zeigt ihn).
+//      Fell. Am Korb erscheint ein oranger Lupenring (der Fuchs zeigt ihn).
 //   7. Lupe am Korb: das rote Fell (klebt dann im Notizbuch). Erst danach fragt Joshi nach dem Fell: weiss er nicht – frag
 //      doch das Lama. Und: er leiht Joshi sein Flugzeug.
 //   8. Vor dem Ausgang der blaue Fotoring: Foto vom Gorilla mit seinem Entchen.
@@ -63,13 +63,13 @@ const T = {
   gorillaFell: ['Nein, das weiß ich nicht. Aber frag doch mal das Lama. Das weiß immer alles und kennt jeden.',
     'Und weil du mir so sehr geholfen hast, leihe ich dir mein Flugzeug. Damit kommst du schnell zu ihm.'],
   foto: ['Klasse! Der Gorilla lacht wieder.'],
-  hinweisLupe: ['Neben dem Gorilla ist ein brauner Kreis. Schau dort ganz genau hin.'],
+  hinweisLupe: ['Neben dem Gorilla ist ein oranger Kreis. Schau dort ganz genau hin.'],
   hinweisZumGorilla: ['Geh doch mal zum Gorilla.'],
   traurig: ['Ich bin soooo traurig ohne mein Entchen.'],
   gluecklich: ['Danke, ich bin so glücklich.'],
   hinweisGorilla: ['Sprich doch noch einmal mit dem Gorilla.'],
   hinweisSchnitz: ['Am grünen Kreis liegt ein Stück Holz. Schnitz ihm ein neues Entchen.'],
-  hinweisFell: ['Am Korb ist ein brauner Kreis. Schau dort ganz genau hin.'],
+  hinweisFell: ['Am Korb ist ein oranger Kreis. Schau dort ganz genau hin.'],
   hinweisFoto: ['Am Ausgang ist ein blauer Kreis. Mach ein Foto vom Gorilla.'],
   hinweisRaus: ['Geh hinaus zum Flugzeug. Der Gorilla hat es dir geliehen.'],
 };
@@ -272,7 +272,7 @@ function gorillaY(o){
   if(hi.stufe === 'geschnitzt'){
     hi.stufe = 'froh';
     // er bekommt das Entchen und trommelt vor Freude (zweimal), waehrend er sich bedankt; dann schiebt er Joshi den Korb hin.
-    // Daran das rote Fell – am Korb erscheint der braune Lupenring, der Fuchs zeigt ihn. Das Gespraech ueber das Fell kommt
+    // Daran das rote Fell – am Korb erscheint der orange Lupenring, der Fuchs zeigt ihn. Das Gespraech ueber das Fell kommt
     // erst nach der Lupe (e3StelleFertig 'fell_lupe').
     sprichDann(T.schenken, 'joshi', () => { entchenZeigen(); gorillaAnim('freuen', 2); story.spaeter(4.6, () => { if(hi.cur === 'freuen') gorillaAnim('stehen'); }); });
     sprichDann(T.froh, 'gorilla', () => {

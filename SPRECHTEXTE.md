@@ -99,7 +99,7 @@ Danach ist das **Segelboot** frei.
 
 ### Fotos und Skizzen fürs Notizbuch *(im Code)*
 
-Nach dem Funkspruch: ein **blauer Kreis** (Foto) und ein **roter Kreis** (Skizze) am Boden; auf dem Kreis erscheint ein Y. Mit Y kommt die Kamera bzw. der Stift aus dem Rucksack, das Bild erscheint (Sucher mit Klick und Blitz bzw. Bleistift, der die Skizze kritzelt, Signatur „J“ unten rechts) und fliegt ins Notizbuch. Jede Stelle geht nur einmal. Später: **grüner Kreis** = Taschenmesser, **brauner Kreis** = Lupe.
+Nach dem Funkspruch: ein **blauer Kreis** (Foto) und ein **roter Kreis** (Skizze) am Boden; auf dem Kreis erscheint ein Y. Mit Y kommt die Kamera bzw. der Stift aus dem Rucksack, das Bild erscheint (Sucher mit Klick und Blitz bzw. Bleistift, der die Skizze kritzelt, Signatur „J“ unten rechts) und fliegt ins Notizbuch. Jede Stelle geht nur einmal. Später: **grüner Kreis** = Taschenmesser, **oranger Kreis** = Lupe.
 
 | Stelle | Text (Erzählerin) | Status |
 |---|---|---|
@@ -223,9 +223,9 @@ Fall 1 „Das Weihnachtsessen“. Nach dem Globus steht Joshi gleich auf der Wal
 | … die Eule | `tierM` | Und ich habe Krallen, keine Pfoten. Hu-huu. |
 | … der Elch | `tierM` | Solche Spuren habe ich hier im Wald noch nie gesehen. |
 | … die Erzählerin | Erzählerin | Merk dir die Spuren gut. Vielleicht findest du später heraus, wem sie gehören. |
-| … falls die Lupe noch offen ist (der Fuchs läuft von selbst zum braunen Ring und zeigt ihn) | Erzählerin | Sieh nur, dein Fuchs hat noch etwas gefunden. |
-| Hinweis-Taste, nur noch die Lupe offen (der Fuchs zeigt den braunen Ring) | Erzählerin | Am Weg in den Wald ist ein brauner Kreis. Stell dich hinein und drück Y. Dann schaust du ganz genau hin. |
-| Lupe am Waldweg (brauner Ring) | Erzählerin | Schau mal! Ein Stück Bananenschale. Und viele kleine Ameisen krabbeln darüber. |
+| … falls die Lupe noch offen ist (der Fuchs läuft von selbst zum orangen Ring und zeigt ihn) | Erzählerin | Sieh nur, dein Fuchs hat noch etwas gefunden. |
+| Hinweis-Taste, nur noch die Lupe offen (der Fuchs zeigt den orangen Ring) | Erzählerin | Am Weg in den Wald ist ein oranger Kreis. Stell dich hinein und drück Y. Dann schaust du ganz genau hin. |
+| Lupe am Waldweg (oranger Ring) | Erzählerin | Schau mal! Ein Stück Bananenschale. Und viele kleine Ameisen krabbeln darüber. |
 | nach der Lupe – Joshi fragt | `joshi` (helle Kinderstimme) | Von wem die Bananenschale wohl ist? |
 | … die Eule | `tierM` | Hu-huu! Bestimmt vom Gorilla. Der mag doch so gerne Bananen. · Und überhaupt ist er in letzter Zeit so schlecht gelaunt. |
 | … der Elch | `tierM` | Der Gorilla wohnt in einer Höhle am Ende von diesem Weg. Auf der anderen Seite des Waldes. |
@@ -237,9 +237,9 @@ Fall 1 „Das Weihnachtsessen“. Nach dem Globus steht Joshi gleich auf der Wal
 
 **Tatortfoto:** Erst wenn alle Tiere erzählt haben **und** Joshi sich danach noch einmal mit X umschaut, zeigt der Fuchs den blauen Ring vor dem Tisch. Das Foto zeigt den Tisch senkrecht von oben in voller Länge – ohne Tiere und Fuchs, nur die Reste und zwei Fußspuren: links Hufe mit zwei länglichen Zehen im Wechselschritt (Lama), rechts lange Zehen in Sprüngen (Eichhörnchen). Wem sie gehören, sagt noch niemand.
 
-**Lupe am Waldweg:** Der braune Ring liegt am Eingang des Waldwegs (Wegweiser) und erscheint mit demselben X wie der Fotoring. Unter der Lupe: die Bananenschale von oben, Ameisen krabbeln in einer Reihe darüber; als Skizze ins Notizbuch.
+**Lupe am Waldweg:** Der orange Ring liegt am Eingang des Waldwegs (Wegweiser) und erscheint mit demselben X wie der Fotoring. Unter der Lupe: die Bananenschale von oben, Ameisen krabbeln in einer Reihe darüber; als Skizze ins Notizbuch.
 
-**Ende von Etappe 2:** Nach dem Foto fragt Joshi nach den Spuren – keiner am Tisch war es, verraten wird nichts. Der Gorilla wird erst nach der Lupe erwähnt (Joshi fragt, Eule und Elch antworten). Der Weg ist frei, wenn beide Gespräche vorbei sind (Reihenfolge egal). Ist auch das Foto gemacht, ist der Weg frei (nach dem Foto läuft der Fuchs noch einmal zum braunen Ring, falls der offen ist). Geht Joshi in den Waldweg hinein, kommt der Globus („Die Höhle des Gorillas“) und danach ein schwarzes Bild „Fortsetzung folgt …“ – Etappe 3 ist noch nicht gebaut.
+**Ende von Etappe 2:** Nach dem Foto fragt Joshi nach den Spuren – keiner am Tisch war es, verraten wird nichts. Der Gorilla wird erst nach der Lupe erwähnt (Joshi fragt, Eule und Elch antworten). Der Weg ist frei, wenn beide Gespräche vorbei sind (Reihenfolge egal). Ist auch das Foto gemacht, ist der Weg frei (nach dem Foto läuft der Fuchs noch einmal zum orangen Ring, falls der offen ist). Geht Joshi in den Waldweg hinein, kommt der Globus („Die Höhle des Gorillas“) und danach ein schwarzes Bild „Fortsetzung folgt …“ – Etappe 3 ist noch nicht gebaut.
 
 *Noch nicht im Spiel:* Hinweise im Notizbuch (die zwei Spuren werden groß abgezeichnet, „Das ist ja eine Bananenschale“).
 
@@ -259,7 +259,7 @@ Aus der Höhle kommt ab und zu ein trauriges Brummen (Ton, keine Stimme) – nur
 | Wann / wer | Stimme | Text |
 |---|---|---|
 | hinein | Erzählerin | Hier ist es ganz schön dunkel. Und da sitzt der Gorilla am Feuer. |
-| Y beim Gorilla (nach X ist nur er da) | `tierM` | Lass mich bitte in Ruhe. *(danach erscheint der braune Lupenring, der Fuchs zeigt ihn; das sagt er bei jedem Y bis zur Lupe)* |
+| Y beim Gorilla (nach X ist nur er da) | `tierM` | Lass mich bitte in Ruhe. *(danach erscheint der orange Lupenring, der Fuchs zeigt ihn; das sagt er bei jedem Y bis zur Lupe)* |
 | Y beim Gorilla nach seiner Geschichte, vor dem Schnitzen | `tierM` | Ich bin soooo traurig ohne mein Entchen. |
 | Y am Schnitzring zu früh | Erzählerin | Vielleicht siehst du dir vorher noch etwas anderes ganz genau an. |
 | Lupe | Erzählerin | Oh, ein Holzentchen. Es ist zerbrochen. |
@@ -271,7 +271,7 @@ Aus der Höhle kommt ab und zu ein trauriges Brummen (Ton, keine Stimme) – nur
 | Schnitzen | Erzählerin | Toll! Ein neues Holzentchen. *(das kaputte Entchen ist danach weg)* |
 | Y beim Gorilla – Joshi | `joshi` | Schau mal, ich habe dir ein neues Entchen geschnitzt. |
 | … Gorilla (trommelt vor Freude) | `tierM` | Für mich? Oh, danke! Das ist ja wunderschön! · Es tut mir leid, dass ich die Bananen genommen habe. Ich wollte eigentlich nur die anderen Tiere besuchen, aber der Uhu hat geschlafen und alle anderen Tiere waren nicht da. Der Tisch war verwüstet und nur noch die Bananen standen rum. Deshalb hab ich sie einfach mitgenommen. Bitte nimm sie wieder mit. |
-| (er schiebt den Korb hin, daran der braune Lupenring – der Fuchs zeigt ihn) · Hinweis-Taste | Erzählerin | Am Korb ist ein brauner Kreis. Schau dort ganz genau hin. |
+| (er schiebt den Korb hin, daran der orange Lupenring – der Fuchs zeigt ihn) · Hinweis-Taste | Erzählerin | Am Korb ist ein oranger Kreis. Schau dort ganz genau hin. |
 | Y beim Gorilla, nachdem er den Korb hingeschoben hat | `tierM` | Danke, ich bin so glücklich. |
 | Lupe am Korb | Erzählerin | Schau mal, am Korb klebt Fell – weiß mit rotbraunen Streifen. Das kommt in dein Notizbuch. *(der Bananenkorb ist danach im Inventar)* |
 | Inventar: Bananenkorb (A) | Erzählerin | Das sind die Bananen, die der Gorilla vom Tisch genommen hat. |
@@ -292,7 +292,7 @@ Nach der Höhle führt der Waldweg mit einer Schwarzblende zurück zur Lichtung 
 | (danach erscheint der blaue Fotoring, der Fuchs zeigt ihn – ohne Ansage) | | |
 | Foto | Erzählerin | Klasse! Der Gorilla lacht wieder. *(„Geh hinaus zum Flugzeug …“ nur über die Hilfe-Taste)* |
 | Y beim Gorilla danach | `tierM` | Danke, Joshi! Viel Glück beim Lama. |
-| Hinweis-Taste | Erzählerin | je nach Stand: X drücken · „Geh doch mal zum Gorilla.“ · brauner Kreis · mit dem Gorilla sprechen · schnitzen · Lupe am Korb · Foto · zum Flugzeug |
+| Hinweis-Taste | Erzählerin | je nach Stand: X drücken · „Geh doch mal zum Gorilla.“ · oranger Kreis · mit dem Gorilla sprechen · schnitzen · Lupe am Korb · Foto · zum Flugzeug |
 
 ### Abflug
 
@@ -428,7 +428,7 @@ Nach der Höhle führt der Waldweg mit einer Schwarzblende zurück zur Lichtung 
 | Wann | Wer | Text |
 |---|---|---|
 | Hinweis-Taste im Labor | Erzählerin | Schau dich im Labor um. Drück X. |
-| X im Labor | – | Fuchsi zeigt das Mikroskop und zwei braune Lupenringe |
+| X im Labor | – | Fuchsi zeigt das Mikroskop und zwei orange Lupenringe |
 | Lupe am Boden | Erzählerin | Sieh mal, Spuren im Staub! *(gebaut)* |
 | Lupe am langen Tisch | Erzählerin | Ein Haarbüschel! *(gebaut)* |
 | beides unter der Lupe (noch nichts verglichen) | Erzählerin | Vergleich doch die Haare und die Fußspuren mit denen vom Tatort. *(gebaut 31.10.)* |

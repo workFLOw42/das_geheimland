@@ -9,7 +9,7 @@
 //   2. Y beim Lama: es bekommt die Schnur seines Pakets nicht auf, ist genervt – mit Hufen geht kein Knoten auf. Danach der
 //      gruene Messer-Ring am Tisch (der Fuchs zeigt ihn).
 //   3. Messer-Ring: Joshi schneidet die Schnur auf (Messer aus dem Rucksack), die Laschen springen auf. Das Lama dankt.
-//   4. X (noch einmal umschauen) -> brauner Lupenring vor dem Tisch: Hufspuren im Staub (Skizze ins Notizbuch).
+//   4. X (noch einmal umschauen) -> oranger Lupenring vor dem Tisch: Hufspuren im Staub (Skizze ins Notizbuch).
 //   Weiter in Teil 2 unten: Spuren vergleichen, Packpapier, Mond-Bewohner, Schluessel, Abflug.
 // Der Raum schwebt weit draussen (RAUM, BODEN_Y = 150 wie Huette und Hoehle) – von der Insel aus nicht zu sehen.
 (function(){
@@ -611,7 +611,7 @@ const T2 = {
   lamaTisch: ['Ach das! Die Post hat mein Paket aus Versehen auf die Waldinsel gebracht.',
     'Als ich es abholen wollte, war der Tisch schon ganz verwüstet. Niemand war da, nur der Uhu hat geschlafen.',
     'Da bin ich einfach über den Tisch gestakst. Wie sollte ich denn sonst an mein Paket kommen?'],
-  hinweisPapier: ['Am Tisch ist ein brauner Kreis. Schau dir das Packpapier ganz genau an.'],
+  hinweisPapier: ['Am Tisch ist ein oranger Kreis. Schau dir das Packpapier ganz genau an.'],
   papierFertig: ['Dann hat das Lama nicht geflunkert. Die Spuren mit den langen Zehen auf seinem Paket sind von jemand anderem.', 'Aber wem gehören sie – und das gestreifte Fell?'],
   hinweisWem: ['Frag doch das Lama, wem die Spuren gehören könnten.'],
   joshiWem: ['Weißt du, wem die Spuren mit den langen Zehen und das gestreifte Fell gehören?'],

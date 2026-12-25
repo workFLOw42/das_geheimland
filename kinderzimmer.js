@@ -334,6 +334,7 @@ function traum(mitte){
   })();
 }
 story.traumUebergang = traum;
+function traumAn(){ return !!tc && tc.style.display === 'block'; }   // der Traum-Uebergang ist zu sehen
 
 // ---- Einhaengen ---------------------------------------------------------------------------------------------------------
 // ---- Das Schlagzeug am Ende (Live-Wunsch 02.11.2026) ------------------------------------------------------------------
@@ -446,6 +447,13 @@ function hook(){
     return evaOrig.apply(this, arguments); };   // global-ok: Engine
   // beim Spielen ist das eine Szene: kein Sprung, kein Knien, kein anderes Y (story.js steuerbar, aktionLaeuft)
   const szeneOrig = story.szeneLaeuft; story.szeneLaeuft = () => dr.spielt || !!(szeneOrig && szeneOrig());
+  // Live-Befund 25.12.2026 (Heimkehr): im Bett und im Traum-Uebergang war Y frei (es spricht ja niemand) â€“ die Engine stieg in den
+  // X-Wing in Reichweite, Joshi flog los, und beim Aussteigen holte ihn kz.halte (updateCamera unten) zurueck ins Bett im Zimmer.
+  // Der X-Wing steht dabei unsichtbar am Startplatz (heimkehr.js heimkehrWechsel: placeAtStart('XWing'), story.js blendet ihn zu Fuss aus).
+  // Jetzt: in der ganzen Heimkehr, im Zimmer, im Bett und im Traum kein Einsteigen, und solange der Traum laeuft gar kein Y.
+  const boardOrigKz = evaCanBoard;                                                                  // global-ok: Engine
+  evaCanBoard = function(){ if(story.heimkehr || kz.drin || kz.liegt || kz.halte || traumAn()) return false; return boardOrigKz.apply(this, arguments); };   // global-ok: Engine
+  story.aktionMelden(traumAn);
   // Kamera im Zimmer: hinter Joshi, an den Waenden geklemmt (wie in der Huette die Wand)
   const camOrig = updateCamera, _s = new THREE.Vector3();                                           // global-ok: Engine
   updateCamera = function(){

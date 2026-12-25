@@ -447,7 +447,7 @@ function hook(){
     return evaOrig.apply(this, arguments); };   // global-ok: Engine
   // beim Spielen ist das eine Szene: kein Sprung, kein Knien, kein anderes Y (story.js steuerbar, aktionLaeuft)
   const szeneOrig = story.szeneLaeuft; story.szeneLaeuft = () => dr.spielt || !!(szeneOrig && szeneOrig());
-  // Live-Befund 25.12.2026 (Heimkehr): im Bett und im Traum-Uebergang war Y frei (es spricht ja niemand) â€“ die Engine stieg in den
+  // Live-Befund 25.12.2026 (Heimkehr): im Bett und im Traum-Uebergang war Y frei (es spricht ja niemand) – die Engine stieg in den
   // X-Wing in Reichweite, Joshi flog los, und beim Aussteigen holte ihn kz.halte (updateCamera unten) zurueck ins Bett im Zimmer.
   // Der X-Wing steht dabei unsichtbar am Startplatz (heimkehr.js heimkehrWechsel: placeAtStart('XWing'), story.js blendet ihn zu Fuss aus).
   // Jetzt: in der ganzen Heimkehr, im Zimmer, im Bett und im Traum kein Einsteigen, und solange der Traum laeuft gar kein Y.

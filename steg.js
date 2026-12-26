@@ -14,7 +14,7 @@
 const story = window.STORY;
 
 const STEG = {
-  x: 0, B: 2.2,
+  x: 0, B: 3.3,
   zSand: 95.8,          // Beginn: flache Planken auf dem Sand
   zUfer: 98.6,          // Wasserlinie (Sandrand der Insel, ISEL_R * 1,12) – ab hier auf Pfaehlen
   zEnde: 120,           // Ende draussen

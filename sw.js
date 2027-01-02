@@ -5,7 +5,7 @@
      schickt max-age=600, sonst kaeme bis zu 10 min lang die alte Datei in den neuen Cache).
    - MODELLE (gross, *_glb.js / *_snd.js): eigene Version, zaehlt nur hoch, wenn sich ein Modell
      aendert. So muss nicht bei jedem Update alles neu geladen werden. */
-const CACHE   = 'das-geheimland-v78';
+const CACHE   = 'das-geheimland-v79';
 const MODELLE = 'das-geheimland-modelle-v18';
 
 /* Kern-Dateien: sofort bei der Installation cachen. */
@@ -61,7 +61,9 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== MODELLE).map((k) => caches.delete(k))))
+      // nur die eigenen Caches: die anderen Spiele (Flugspiel, Reise nach Japan) liegen unter derselben Adresse
+      // (workflow42.github.io) und teilen sich den Speicher – deren Caches bleiben unangetastet
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('das-geheimland-') && k !== CACHE && k !== MODELLE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });

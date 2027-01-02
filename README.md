@@ -1,81 +1,122 @@
 # 🌙 Das Geheimland
 
-Ein 3D-Detektiv-Abenteuer für Kinder (ab ca. 5 Jahren) – zu Fuß, schwimmend und später auch fliegend,
-mit einem Fuchs als Begleiter. Teil von „Die Abenteuer von Joshi & Samu“. Konzept: [Konzept.md](Konzept.md).
+Ein 3D-Detektiv-Abenteuer für Kinder (ab ca. 5 Jahren) – zu Fuß, schwimmend, segelnd und fliegend, mit einem Fuchs als
+Begleiter. Teil von „Die Abenteuer von Joshi & Samu“. Fall 1: **Das verschwundene Weihnachtsessen**.
+Konzept: [Konzept.md](Konzept.md).
 
 **▶️ Spielen: https://workflow42.github.io/das_geheimland/**
-(Chrome/Edge empfohlen, Controller oder Tastatur. Nach dem ersten vollständigen Laden auch offline spielbar, auf Tablets über
-„Zum Startbildschirm hinzufügen“ als App installierbar.) Lokal: `index.html` im Browser öffnen.
 
-**Committen:** `powershell -File tools/commit.ps1 "Nachricht"` – zählt die Cache-Version in `sw.js` hoch, sobald sich eine
-gecachte Datei ändert (Modelle und Töne `*_glb.js` / `*_snd.js` haben einen eigenen Cache, der nur bei geänderten Modellen
-hochgeht). Die Seite prüft jede Minute auf eine neue Version und lädt am Startbildschirm von selbst neu; mitten im Spiel erscheint
-nur ein Hinweis. Der pre-commit-Hook (`cp tools/pre-commit .git/hooks/pre-commit`) ist das Sicherheitsnetz, falls die Version
-vergessen wurde.
+- Am besten in **Chrome / Edge**, mit Controller oder Tastatur.
+- Am Tablet: „Zum Startbildschirm hinzufügen“ – startet dann wie eine App und läuft nach dem ersten Laden auch offline.
+- Beim Laden zeigt ein **Balken**, wie viele MB von wie vielen schon da sind.
+- Lokal: `index.html` im Browser öffnen.
+
+## Die Geschichte
+
+Alles ist ein Traum von Joshi:
+
+| Etappe | Ort | Was passiert |
+|---|---|---|
+| 0 | Joshis Kinderzimmer | Intro: aus dem Zimmer in den Traum |
+| 1 | kleine Insel mit Hütte | Hütte mit Ausrüstung (Notizbuch, Lupe, Kompass, Taschenmesser, Stift, Kamera), Steg und Segelboot |
+| 2 | Waldinsel | der Festtisch der Tiere, das Weihnachtsessen ist verschwunden |
+| 3 | beim Gorilla | vor und in der Höhle des Gorillas |
+| 4 | Wüste | Fallschirmsprung zur Oase des Lamas, Observatorium mit Teleskop |
+| 5 | Mond | Landeanflug zur Mondbasis, das Eichhörnchen, Mikroskop, Weihnachtsfeier im großen Saal, Heimflug mit der Rakete |
+| Ende | zu Hause | Landung, Funk, Hütte, Aufwachen, Abspann |
+
+Zwischen den Etappen zeigt der **Globus** den Weg. An bestimmten Stellen geht ein Foto (blauer Kreis) oder eine Skizze
+(roter Kreis) fürs Notizbuch.
 
 ## Steuerung zu Fuß
 
 | Controller | Tastatur | Aktion |
 |---|---|---|
 | linker Stick | Pfeiltasten | gehen (bis halber Ausschlag) bis rennen, drehen |
+| rechter Stick | I J K L | umschauen |
 | A | Leertaste | springen – im Stand normaler Sprung, im Lauf Sprungrolle |
 | B | B | hinknien / aufstehen (der Fuchs kommt zum Spielen) |
 | X | X | Suchblick – der Fuchs findet wichtige Objekte (Stick bricht ab) |
-| Y | Y | an einem entdeckten Objekt: Erzählerin erklärt es |
+| Y | Y | an einem entdeckten Objekt: die Erzählerin erklärt es · am Fahrzeug: einsteigen |
 | rechter Stick vor / zurück | E / Q | im Wasser abtauchen / auftauchen |
-| rechter Stick ↕ | W / S | im Segelboot: Schub stellen (bleibt stehen) · Shift = Vollgas · X / C halten = rückwärts (seit 04.11.2026) |
-| linker Stick | Pfeiltasten | im Segelboot: lenken · LB / RB = Blick zur Seite |
-| rechter Stick | I J K L | umschauen |
 | D-Pad ← | T | Hinweis: die Erzählerin sagt, was als Nächstes gut wäre |
 | D-Pad ↑ | H | Pause (alles steht, auch Ton und Stimme) |
 | D-Pad ↓ | N | Inventar: alle eingesammelten Dinge (das Spiel pausiert, nochmal = weiter) |
 
 Steht die Figur eine Weile still, holt sie die Gitarre heraus.
 
-## Steuerung in Fahrzeugen (seit 04.11.2026, einheitlich mit dem Flugspiel)
+## Steuerung in Fahrzeugen
 
-| Controller | Tastatur | |
+Gleich belegt wie im [Flugspiel](https://github.com/workFLOw42/flightsimulator):
+
+| Controller | Tastatur | Aktion |
 |---|---|---|
+| linker Stick | Pfeiltasten | lenken |
 | rechter Stick ↕ | W / S | Schub in Stufen (bleibt stehen) |
-| X halten | C | **Bremse / Umkehrschub** – losgelassen weiter mit der jetzigen Fahrt |
-| A | — | in der Luft **geraderichten** |
-| B | B | **Spezialfunktion** des Fahrzeugs (Wasser, Kisten, Laser, Sonar …) |
-| Y | Y | **ein- und aussteigen** · in der Luft **abspringen** (Mustang und Eurofighter: Schleudersitz) |
-| — | Shift | Boost (am Controller entfallen) |
-| Y | Y | in der Wüste (Etappe 4): **abspringen** – über dem Flugzeug steht ein gelbes Y |
-
-**Stand 04.11.2026:** Fahrzeug-Belegung wie im Flugspiel (oben). In Etappe 3 hat die Schotterpiste eine **Befeuerung**, die nachts
-leuchtet, und die Waldkulisse ist am Westende der Piste offen – man muss nach dem Start nicht mehr hektisch hochziehen. Sirene und
-Crash-Geräusch einen Hauch leiser.
+| X halten | C | Bremse / Umkehrschub (beim Segelboot: rückwärts) – losgelassen weiter mit der jetzigen Fahrt |
+| A | — | in der Luft geraderichten |
+| B | B | Spezialfunktion des Fahrzeugs |
+| Y | Y | ein- und aussteigen · in der Luft abspringen (über der Wüste steht dafür ein gelbes Y) |
+| — | Shift | Boost |
+| LB / RB | — | Blick zur Seite |
 
 ## Aufbau
 
-Technische Basis ist die Engine des **[Flugspiel](https://github.com/workFLOw42/flightsimulator)** – sie bleibt
-unverändert, die Spiellogik hängt sich per Wrapper ein (wie bei *Trip to Japan*).
+Technische Basis ist eine **eigenständige Kopie der Engine des Flugspiels** (`engine/`). Sie bleibt unverändert; die
+Spiellogik hängt sich per Wrapper ein. Stand der Engine und alle überschriebenen Engine-Funktionen: [ENGINE.md](ENGINE.md).
 
 | Datei | Inhalt |
 |---|---|
-| `index.html` | wird von `tools/build_engine.ps1` erzeugt |
-| `engine/` | **eigenständige** Engine (Kopie der Flugspiel-Engine, Stand 26.10.2026) + Modelle; `engine/flugspiel_kopf.html` = HUD-Markup und Engine-Skripte für `index.html` |
+| `index.html` | wird von `tools/build_engine.ps1` erzeugt; direkt nach `<body>` das Ladebild mit Ladebalken aus `tools/ladebild.html` |
+| `engine/` | die Engine + ihre Modelle; `engine/flugspiel_kopf.html` = HUD-Markup und Engine-Skripte für `index.html` |
 | `story.js` | Spiellogik: Welt, Nacht, Spielfigur, Schwimmen, Fuchs, Sprache, Startbildschirm |
-| `kulisse.js` | Möwen und Wellen nach dem Abstand zum Strand (ersetzt `updateAmbient` der Engine) |
+| `kulisse.js` | Möwen und Wellen nach dem Abstand zum Strand |
+| `pwa.js` | App-Installation und Offline, Update-Prüfung jede Minute |
+| `objekte.js` | Objekt-Katalog: jedes Objekt einmal definieren (`story.typ`), in jede Welt setzen (`story.setze`); Grenzen in exakter Form |
 | `texturen.js` | gemeinsame Texturen: Tapete, Holzverkleidung, Dielen, Straßen-Spielteppich |
 | `sternbilder.js` | Sternbilder am Nachthimmel (Großer und Kleiner Bär, Kassiopeia, Orion) |
+| `kinderzimmer.js` | Etappe 0: Joshis Kinderzimmer und der Traum-Übergang |
 | `insel.js` | Etappe 1: kleine Insel, Hütte, Palmen, Lagerfeuer, Möwen |
-| `steg.js` | Steg vor der Hütte (Sandplanken + Pfahlsteg, Grenzen) und Segelboot (einsteigen mit Y) |
-| `objekte.js` | Objekt-Katalog: jedes Objekt einmal definieren (`story.typ`), in jede Welt setzen (`story.setze`); Grenzen in exakter Form, freier Platz beim Setzen, nie verhaken, Orcas |
-| `huette_innen.js` | Innenraum der Hütte als eigene Welt (Blende an der Tür, innen größer als außen) |
-| `ausruestung.js` | Notizbuch im Regal, Lupe/Kompass/Messer/Stift/Kamera auf dem Tisch – mit Y groß zeigen und in den Rucksack |
-| `notizbuch.js` | Foto- und Skizzenstellen (blauer/roter Kreis), Bild mit Sucher bzw. Bleistift, ins Notizbuch kleben |
-| `models/*.glb` | eigene Modelle; `build_engine.ps1` bettet sie als `*_glb.js` ein |
-| `sounds/*.mp3` | eigene Töne; werden als `*_snd.js` eingebettet |
-
-Neu bauen (nach Änderungen an Modellen oder Tönen): `powershell -File tools/build_engine.ps1` – die Engine bleibt dabei, wie sie ist (eigenständig seit 02.11.2026). Nur mit `-EngineNeu` wird sie wieder aus dem Flugspiel geholt; vorher klären, ob die anderen Spiele dieselbe Änderung bekommen sollen.
-
-Stand der Engine, Unterschiede zu Spiel_SFG und alle überschriebenen Engine-Funktionen: [ENGINE.md](ENGINE.md).
+| `steg.js` | Steg und Segelboot (Etappe 1 und 2) |
+| `huette_innen.js` | Innenraum der Hütte als eigene Welt (innen größer als außen) |
+| `ausruestung.js` | Notizbuch im Regal, Lupe/Kompass/Messer/Stift/Kamera auf dem Tisch – mit Y zeigen und in den Rucksack |
+| `segeln.js` | Anzeigen beim Segeln (Kompass) |
+| `wasserspuren.js` | Heckwellen der Orcas |
+| `globus.js` | Globus zwischen den Etappen |
+| `notizbuch.js` | Foto- und Skizzenstellen, Bilder ins Notizbuch kleben |
+| `joshi_kopf.js` | Joshis Gesicht (Bild) |
+| `waldinsel.js` | Etappe 2: Waldinsel und Festtisch |
+| `hoehle.js`, `hoehle_innen.js` | Etappe 3: vor und in der Höhle des Gorillas |
+| `fallschirm.js` | Fallschirmsprung (Etappe 4) |
+| `wueste.js` | Etappe 4: Wüste und Oase des Lamas |
+| `observatorium_innen.js`, `teleskop.js` | Etappe 4: Observatorium und Blick durchs Teleskop |
+| `teleskop_bilder.js` | Bilder fürs Teleskop in der Mondbasis |
+| `mond.js` | Etappe 5: Landeanflug und der Mond draußen |
+| `mondbasis_innen.js`, `mikroskop.js` | Etappe 5: Mondbasis (drei Räume) und das Mikroskop des Eichhörnchens |
+| `mondfest.js` | Etappe 5: Weihnachtsfeier im großen Saal |
+| `heimflug.js` | Etappe 5: Schnitzen, Rakete, Heimflug |
+| `heimkehr.js` | Ende: Landung zu Hause, Funk, Hütte, Aufwachen, Abspann |
+| `*_glb.js`, `*_snd.js` | eingebettete Modelle und Töne (aus `models/*.glb` und `sounds/*.mp3`) |
+| `sw.js`, `manifest.json`, `ladeliste.js` | Offline-Cache, App-Installation, Dateigrößen für den Ladebalken |
 
 **Spielfigur:** Mixamo-Rig, Clips (60 fps) `idle walk run jump roll kneel swim fly hang skate guitar drums look`.
 Pipeline: Mixamo-FBX → `FBX2glTF --binary --anim-framerate bake60` → `_mixamo/merge_clips.py` → `models/figur.glb`.
+
+## Bauen und veröffentlichen
+
+- **Neu bauen** (nach Änderungen an Modellen, Tönen, dem Ladebild oder der Skriptliste):
+  `powershell -File tools/build_engine.ps1`. Die Engine bleibt dabei, wie sie ist; nur mit `-EngineNeu` wird sie aus dem
+  Flugspiel geholt – vorher klären, ob die anderen Spiele dieselbe Änderung bekommen sollen.
+- **Committen:** `powershell -File tools/commit.ps1 "Nachricht"` (mehrzeilig: `-Datei nachricht.txt`). Das Skript
+  - schreibt mit `tools/ladeliste.ps1` die Dateigrößen (`ladeliste.js`) und in `sw.js` die Liste aller Dateien mit ihrem
+    Git-Hash,
+  - zählt die Cache-Version in `sw.js` hoch, sobald sich eine Spieldatei ändert.
+- Der pre-commit-Hook (`cp tools/pre-commit .git/hooks/pre-commit`) bricht ab, wenn die Version nicht hochgezählt ist.
+
+**Offline und Updates:** Der Service Worker hält jede Datei unter ihrem Git-Hash. Ein Update lädt nur die Dateien, die sich
+geändert haben. Die Seite prüft jede Minute auf eine neue Version: am Startbildschirm lädt sie von selbst neu, mitten im
+Spiel erscheint unten rechts ein Hinweis. Die drei Spiele unter `workflow42.github.io` teilen sich den Speicher; jedes räumt
+nur seine eigenen Caches auf.
 
 ## 🙏 Danksagungen und Lizenzen
 
@@ -154,6 +195,8 @@ NC-Lizenzen bedeuten: **nicht kommerziell** – das Spiel darf mit diesen Werken
 | [[Extracted] Minecraft Java Edition's Stars](https://sketchfab.com/3d-models/extracted-minecraft-java-editions-stars-c8868b7ffc4a473eb5cd9203a59e3650) | **AjaxGb** | CC-BY-4.0 | Sternenhimmel |
 | [Sky Pano – Milkyway](https://sketchfab.com/3d-models/sky-pano-milkyway-0016725c047a4ea18cd0b5e5ef2fe441) | **MozillaHubs** (mozillareality) | CC-BY-NC-SA-4.0 | Milchstraße am Himmel |
 | [Moon](https://sketchfab.com/3d-models/moon-4db2273f6dd943b8ad7fa5e3b1b2431a) | **Akshat** | CC-BY-4.0 | Mond |
+| [Moon – Giordano Bruno Crater](https://sketchfab.com/3d-models/moon-giordano-bruno-crater-1f49ab263ba1403f8874ae92743bb654) | **Sebastian Sosnowski** | CC-BY-4.0 | Mondoberfläche |
+| [MoonBase](https://sketchfab.com/3d-models/moonbase-6b2c2a4bdd554fb2a00d70d8274856e3) | **eggshell.d** | CC-BY-4.0 | Mondbasis |
 | [Orca – Animated Low Poly](https://sketchfab.com/3d-models/orca-animated-low-poly-1033151e98dd4152a9c10cc91ff90586) | **WildPoly3D** | CC-BY-NC-4.0 | Orcas im Meer |
 | [Low poly rainbow trout (Oncorhynchus mykiss)](https://sketchfab.com/3d-models/low-poly-rainbow-trout-oncorhynchus-mykiss-e2c052bd12fd492d9abf0a1c05cff175) | **Natural History Museum of Los Angeles County** | CC-BY-NC-SA-4.0 | Forellen / Fische |
 | [Stingray – Animated Low Poly](https://sketchfab.com/3d-models/stingray-animated-low-poly-e3847b39eb9943b48df614e74e95a71f) | **WildPoly3D** | CC-BY-NC-4.0 | Rochen |

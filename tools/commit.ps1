@@ -24,7 +24,7 @@ if($relevant){
   $neu = $alt + 1
   $t = [regex]::Replace($t, 'das-geheimland-v\d+', "das-geheimland-v$neu")
   [IO.File]::WriteAllText($sw, $t, $utf8)
-  if($headT -and ($staged | Where-Object { $_ -match '_(glb|snd)\.js$' })){
+  if($t -match '-modelle-v\d+' -and $headT -and ($staged | Where-Object { $_ -match '_(glb|snd)\.js$' })){
     $t = [IO.File]::ReadAllText($sw, $utf8)
     $mAlt = [int]([regex]::Match($headT, 'das-geheimland-modelle-v(\d+)').Groups[1].Value)
     $t = [regex]::Replace($t, 'das-geheimland-modelle-v\d+', "das-geheimland-modelle-v$($mAlt + 1)")

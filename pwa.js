@@ -42,6 +42,7 @@ if('serviceWorker' in navigator && location.protocol !== 'file:'){
     let warSchonGesteuert = !!navigator.serviceWorker.controller;
     // dauerhafter Speicher: sonst darf der Browser bei knappem Platz alle Caches der Adresse loeschen (dann laedt alles neu)
     if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+    navigator.serviceWorker.ready.then((reg) => { if(reg.active) reg.active.postMessage({ fs: 'fuellen' }); });   // fehlende Dateien nachfuellen (sw.js)
     navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((reg) => {
       updateBeobachten(reg.installing || reg.waiting);             // die Registrierung prueft beim Laden selbst – laeuft es schon?
       reg.addEventListener('updatefound', () => updateBeobachten(reg.installing));
